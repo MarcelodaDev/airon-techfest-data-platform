@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AIRON Techfest · Predicciones</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <div>
+        <h1>AIRON Techfest</h1>
+        <p>Panel de predicciones sobre proyectos de impacto social</p>
+      </div>
+    </div>
+    <div class="api-status">
+      <span id="apiDot" class="dot dot-unknown"></span>
+      <span id="apiStatusText">Comprobando API…</span>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Clasificación</h2>
+        <p>Predice la provincia más probable de un proyecto a partir de su presupuesto, impacto social y edad promedio de los beneficiarios.</p>
+      </div>
+
+      <form id="formClasificacion" class="form">
+        <label>
+          Presupuesto (USD)
+          <input type="number" name="presupuesto_usd" min="1" step="1" value="3000" required />
+        </label>
+        <label>
+          Impacto social (0-10)
+          <input type="number" name="impacto_social" min="0" max="10" step="0.1" value="5.5" required />
+        </label>
+        <label>
+          Edad promedio
+          <input type="number" name="edad_promedio" min="1" max="120" step="1" value="35" required />
+        </label>
+        <button type="submit">Predecir provincia</button>
+      </form>
+
+      <div id="resultClasificacion" class="result hidden">
+        <div class="result-headline">
+          <span class="result-label">Provincia predicha</span>
+          <span id="categoriaPredicha" class="result-value">—</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartClasificacion" height="220"></canvas>
+        </div>
+      </div>
+
+      <p id="errorClasificacion" class="error hidden"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Regresión</h2>
+        <p>Estima el presupuesto (USD) esperado de un proyecto a partir de su provincia, impacto social y edad promedio.</p>
+      </div>
+
+      <form id="formRegresion" class="form">
+        <label>
+          Provincia
+          <select name="provincia" id="selectProvincia" required>
+            <option value="">Cargando provincias…</option>
+          </select>
+        </label>
+        <label>
+          Impacto social (0-10)
+          <input type="number" name="impacto_social" min="0" max="10" step="0.1" value="5.5" required />
+        </label>
+        <label>
+          Edad promedio
+          <input type="number" name="edad_promedio" min="1" max="120" step="1" value="35" required />
+        </label>
+        <button type="submit">Estimar presupuesto</button>
+      </form>
+
+      <div id="resultRegresion" class="result hidden">
+        <div class="result-headline">
+          <span class="result-label">Presupuesto estimado</span>
+          <span id="presupuestoPredicho" class="result-value">—</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartRegresion" height="220"></canvas>
+        </div>
+      </div>
+
+      <p id="errorRegresion" class="error hidden"></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Backend FastAPI + scikit-learn · Frontend HTML/CSS/JS + Chart.js</p>
+  </footer>
+
+</div>
+
+<script src="js/charts.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

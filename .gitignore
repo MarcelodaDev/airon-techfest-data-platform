@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Modelos entrenados (se regeneran con los scripts de train)
+backend/models/*.pkl
+
+# Entornos / editores
+.vscode/
+.idea/
+.DS_Store
+.claude/
